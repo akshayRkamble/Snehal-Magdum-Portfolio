@@ -1,0 +1,988 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snehal Magdum - Full Stack Developer Portfolio</title>
+    
+    <!-- Material-UI CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    
+    <!-- Tailwind CSS for additional styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    surface: "var(--surface)",
+                }
+            }
+        }
+    };
+    </script>
+    
+    <style>
+        :root {
+            --primary: hsl(210 79% 46%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(200 18% 46%);
+            --secondary-foreground: hsl(0 0% 100%);
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(210 11% 15%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(210 11% 46%);
+            --accent: hsl(210 40% 94%);
+            --accent-foreground: hsl(210 11% 15%);
+            --border: hsl(210 20% 82%);
+            --surface: hsl(210 40% 98%);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Material-UI inspired styles */
+        .mat-elevation-1 {
+            box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2), 0px 1px 1px 0px rgba(0,0,0,0.14), 0px 1px 3px 0px rgba(0,0,0,0.12);
+        }
+
+        .mat-elevation-2 {
+            box-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2), 0px 2px 2px 0px rgba(0,0,0,0.14), 0px 1px 5px 0px rgba(0,0,0,0.12);
+        }
+
+        .mat-elevation-4 {
+            box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2), 0px 4px 5px 0px rgba(0,0,0,0.14), 0px 1px 10px 0px rgba(0,0,0,0.12);
+        }
+
+        .mat-elevation-8 {
+            box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2), 0px 8px 10px 1px rgba(0,0,0,0.14), 0px 3px 14px 2px rgba(0,0,0,0.12);
+        }
+
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .fade-in-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .fade-in-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .fade-in-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+        /* Navigation styles */
+        .nav-link {
+            color: var(--primary-foreground);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Card hover effects */
+        .project-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 16px -4px rgba(0,0,0,0.2), 0px 12px 20px 2px rgba(0,0,0,0.14), 0px 4px 24px 4px rgba(0,0,0,0.12);
+        }
+
+        /* Skill chips */
+        .skill-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            border-radius: 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .skill-chip:hover {
+            background-color: hsl(210 79% 40%);
+        }
+
+        /* Timeline styles */
+        .timeline-item {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 24px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--background);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% + 8px);
+            background-color: var(--border);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background-color: var(--background);
+            box-shadow: -4px 0 8px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 80px 24px 24px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 999;
+        }
+
+        .mobile-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive typography */
+        h1 { font-size: 2.5rem; font-weight: 300; }
+        h2 { font-size: 2.125rem; font-weight: 400; }
+        h3 { font-size: 1.75rem; font-weight: 400; }
+        h4 { font-size: 1.5rem; font-weight: 500; }
+        h5 { font-size: 1.25rem; font-weight: 500; }
+        h6 { font-size: 1.125rem; font-weight: 500; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            h3 { font-size: 1.5rem; }
+            h4 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- @COMPONENT: NavigationHeader [sticky navigation with smooth scrolling] -->
+    <header class="fixed top-0 w-full z-50 mat-elevation-4" style="background-color: var(--primary);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h6 class="text-white font-medium">Snehal Magdum</h6>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:block">
+                    <div class="flex space-x-4">
+                        <a href="#home" class="nav-link">Home</a>
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#skills" class="nav-link">Skills</a>
+                        <a href="#education" class="nav-link">Education</a>
+                        <a href="#projects" class="nav-link">Projects</a>
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </div>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden text-white p-2 rounded-md hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <span class="material-icons">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: NavigationHeader -->
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <button id="mobile-menu-close" class="absolute top-4 right-4 p-2 text-gray-600 hover:text-gray-900">
+            <span class="material-icons">close</span>
+        </button>
+        <nav class="flex flex-col space-y-4">
+            <a href="#home" class="mobile-menu-link block py-3 px-4 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors">Home</a>
+            <a href="#about" class="mobile-menu-link block py-3 px-4 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors">About</a>
+            <a href="#skills" class="mobile-menu-link block py-3 px-4 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors">Skills</a>
+            <a href="#education" class="mobile-menu-link block py-3 px-4 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors">Education</a>
+            <a href="#projects" class="mobile-menu-link block py-3 px-4 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors">Projects</a>
+            <a href="#contact" class="mobile-menu-link block py-3 px-4 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md transition-colors">Contact</a>
+        </nav>
+    </div>
+
+    <!-- @COMPONENT: HeroSection [full-screen landing with introduction] -->
+    <section id="home" class="min-h-screen flex items-center" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center text-white">
+                <h1 class="fade-in-up text-4xl md:text-6xl font-light mb-6">
+                    <span data-bind="user.name">Snehal Magdum</span>
+                </h1>
+                <h3 class="fade-in-up-delay-1 text-xl md:text-2xl font-normal mb-8 opacity-90">
+                    Full-Stack Developer
+                </h3>
+                <p class="fade-in-up-delay-2 text-lg md:text-xl max-w-3xl mx-auto mb-12 opacity-80 leading-relaxed">
+                    Aspiring Full-Stack Developer with hands-on experience in Java, JavaScript, ReactJS, and Firebase. 
+                    Looking to leverage web development skills and problem-solving abilities in a growth-oriented environment.
+                </p>
+                
+                <div class="fade-in-up-delay-3 flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-blue-600 px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition-colors mat-elevation-2">
+                        <span class="material-icons align-middle mr-2">download</span>
+                        Download Resume
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-3 rounded-md font-medium hover:bg-white hover:text-blue-600 transition-colors">
+                        <span class="material-icons align-middle mr-2">work</span>
+                        View Projects
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- @COMPONENT: AboutSection [objective and introduction] -->
+    <section id="about" class="py-20" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-4" style="color: var(--primary);">About Me</h2>
+                <div class="w-24 h-1 mx-auto" style="background-color: var(--primary);"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h4 class="text-2xl font-medium mb-4">Professional Objective</h4>
+                    <p class="text-lg leading-relaxed" style="color: var(--muted-foreground);">
+                        I am an aspiring Full-Stack Developer with hands-on experience in Java, JavaScript, ReactJS, and Firebase. 
+                        I'm passionate about creating efficient, user-centric applications and continuously learning new technologies 
+                        to solve complex problems.
+                    </p>
+                    <p class="text-lg leading-relaxed" style="color: var(--muted-foreground);">
+                        With a strong foundation in both frontend and backend development, I strive to build applications 
+                        that not only meet technical requirements but also provide exceptional user experiences.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <div class="flex items-center bg-white p-4 rounded-lg mat-elevation-1">
+                            <span class="material-icons text-blue-600 mr-3">school</span>
+                            <div>
+                                <h6 class="font-medium">Education</h6>
+                                <p class="text-sm" style="color: var(--muted-foreground);">B.Tech CSE - CGPA 8.4</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center bg-white p-4 rounded-lg mat-elevation-1">
+                            <span class="material-icons text-green-600 mr-3">emoji_events</span>
+                            <div>
+                                <h6 class="font-medium">Achievement</h6>
+                                <p class="text-sm" style="color: var(--muted-foreground);">3rd Rank Academic Year</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile image placeholder -->
+                <div class="text-center">
+                    <!-- Professional developer workspace image -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800" 
+                         alt="Professional headshot" 
+                         class="w-80 h-80 object-cover rounded-full mx-auto mat-elevation-4" 
+                         data-mock-image="true" 
+                         data-implementation="Replace with actual profile photo" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- @COMPONENT: SkillsSection [organized display of technical abilities] -->
+    <section id="skills" class="py-20" style="background-color: var(--background);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-4" style="color: var(--primary);">Technical Skills</h2>
+                <div class="w-24 h-1 mx-auto" style="background-color: var(--primary);"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Programming Languages -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <div class="flex items-center mb-6">
+                        <span class="material-icons text-blue-600 text-3xl mr-4">code</span>
+                        <h4 class="text-xl font-medium">Programming Languages</h4>
+                    </div>
+                    <div class="flex flex-wrap">
+                        <span class="skill-chip">Java</span>
+                        <span class="skill-chip">JavaScript</span>
+                        <span class="skill-chip">HTML</span>
+                        <span class="skill-chip">CSS</span>
+                        <span class="skill-chip">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Frameworks & Libraries -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <div class="flex items-center mb-6">
+                        <span class="material-icons text-green-600 text-3xl mr-4">widgets</span>
+                        <h4 class="text-xl font-medium">Frameworks & Libraries</h4>
+                    </div>
+                    <div class="flex flex-wrap">
+                        <span class="skill-chip">ReactJS</span>
+                        <span class="skill-chip">JDBC</span>
+                        <span class="skill-chip">Java Standard Library</span>
+                        <span class="skill-chip">JSON</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Technologies -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <div class="flex items-center mb-6">
+                        <span class="material-icons text-purple-600 text-3xl mr-4">build</span>
+                        <h4 class="text-xl font-medium">Tools & Technologies</h4>
+                    </div>
+                    <div class="flex flex-wrap">
+                        <span class="skill-chip">VS Code</span>
+                        <span class="skill-chip">Git</span>
+                        <span class="skill-chip">GitHub</span>
+                        <span class="skill-chip">Firebase</span>
+                        <span class="skill-chip">AWS</span>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <div class="flex items-center mb-6">
+                        <span class="material-icons text-orange-600 text-3xl mr-4">storage</span>
+                        <h4 class="text-xl font-medium">Databases</h4>
+                    </div>
+                    <div class="flex flex-wrap">
+                        <span class="skill-chip">MySQL</span>
+                        <span class="skill-chip">Firebase Realtime DB</span>
+                    </div>
+                </div>
+
+                <!-- Relevant Courses -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <div class="flex items-center mb-6">
+                        <span class="material-icons text-red-600 text-3xl mr-4">school</span>
+                        <h4 class="text-xl font-medium">Relevant Courses</h4>
+                    </div>
+                    <div class="flex flex-wrap">
+                        <span class="skill-chip">Data Structures & Algorithms</span>
+                        <span class="skill-chip">OOP</span>
+                        <span class="skill-chip">DBMS</span>
+                    </div>
+                </div>
+
+                <!-- Machine Learning -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <div class="flex items-center mb-6">
+                        <span class="material-icons text-teal-600 text-3xl mr-4">psychology</span>
+                        <h4 class="text-xl font-medium">Machine Learning</h4>
+                    </div>
+                    <div class="flex flex-wrap">
+                        <span class="skill-chip">Python</span>
+                        <span class="skill-chip">CNN</span>
+                        <span class="skill-chip">FB Prophet</span>
+                        <span class="skill-chip">Streamlit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SkillsSection -->
+
+    <!-- @COMPONENT: EducationSection [timeline with academic achievements] -->
+    <section id="education" class="py-20" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-4" style="color: var(--primary);">Education & Certifications</h2>
+                <div class="w-24 h-1 mx-auto" style="background-color: var(--primary);"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Education Timeline -->
+                <div>
+                    <h3 class="text-2xl font-medium mb-8 flex items-center">
+                        <span class="material-icons text-blue-600 mr-3">school</span>
+                        Education
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <div class="timeline-item">
+                            <div class="bg-white p-6 rounded-lg mat-elevation-1">
+                                <h4 class="text-lg font-medium mb-2">Bachelor of Technology in Computer Science and Engineering</h4>
+                                <p class="text-blue-600 font-medium mb-2">Ashokrao Mane Group of Institutions, Vathar</p>
+                                <p style="color: var(--muted-foreground);" class="mb-2">2021 – 2024</p>
+                                <div class="flex items-center">
+                                    <span class="material-icons text-green-600 mr-2 text-sm">star</span>
+                                    <span class="font-medium">CGPA: 8.4</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="bg-white p-6 rounded-lg mat-elevation-1">
+                                <h4 class="text-lg font-medium mb-2">Diploma in Computer Science and Engineering</h4>
+                                <p class="text-blue-600 font-medium mb-2">Karmaveer Bhaurao Patil Polytechnic, Satara</p>
+                                <p style="color: var(--muted-foreground);" class="mb-2">2019 – 2021</p>
+                                <div class="flex items-center">
+                                    <span class="material-icons text-green-600 mr-2 text-sm">star</span>
+                                    <span class="font-medium">Marks: 87.77%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="bg-white p-6 rounded-lg mat-elevation-1">
+                                <h4 class="text-lg font-medium mb-2">Secondary School Certificate</h4>
+                                <p class="text-blue-600 font-medium mb-2">Smt. R. P. K. Kanya Vidyamandir, Umbraj</p>
+                                <p style="color: var(--muted-foreground);" class="mb-2">2017</p>
+                                <div class="flex items-center">
+                                    <span class="material-icons text-green-600 mr-2 text-sm">star</span>
+                                    <span class="font-medium">Marks: 91.80%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div>
+                    <h3 class="text-2xl font-medium mb-8 flex items-center">
+                        <span class="material-icons text-green-600 mr-3">verified</span>
+                        Certifications & Training
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg mat-elevation-1">
+                            <h4 class="text-lg font-medium mb-2">Java Full Stack Developer</h4>
+                            <p class="text-blue-600 font-medium mb-2">The Kiran Academy</p>
+                            <p style="color: var(--muted-foreground);" class="mb-3">Mar 2024 to May 2025</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Java</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">MySQL</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">React</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">HTML/CSS</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg mat-elevation-1">
+                            <h4 class="text-lg font-medium mb-2">AWS Cloud Essentials and Configurations</h4>
+                            <p class="text-blue-600 font-medium mb-2">Domain Academy</p>
+                            <p style="color: var(--muted-foreground);" class="mb-3">Jun to Aug 2020</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">EC2</span>
+                                <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">S3</span>
+                                <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">VPS</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg mat-elevation-1">
+                            <h4 class="text-lg font-medium mb-2">Web Developer from Scratch</h4>
+                            <p class="text-blue-600 font-medium mb-2">Coursera</p>
+                            <p style="color: var(--muted-foreground);" class="mb-3">Feb 2021 to Jan 2022</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">HTML</span>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">CSS</span>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: EducationSection -->
+
+    <!-- @COMPONENT: ProjectsSection [showcase with detailed descriptions] -->
+    <section id="projects" class="py-20" style="background-color: var(--background);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-4" style="color: var(--primary);">Featured Projects</h2>
+                <div class="w-24 h-1 mx-auto" style="background-color: var(--primary);"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Project 1: Ozone Layer Analysis -->
+                <div class="project-card bg-white rounded-lg mat-elevation-2 overflow-hidden">
+                    <!-- Modern data visualization dashboard -->
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Data analytics dashboard showing environmental metrics" 
+                         class="w-full h-48 object-cover" />
+                    
+                    <div class="p-6">
+                        <h4 class="text-xl font-medium mb-3">Ozone Layer Depletion Analysis and Prediction</h4>
+                        <p style="color: var(--muted-foreground);" class="mb-4 line-clamp-3">
+                            Developed a comprehensive machine learning model to analyze 40 years of ozone layer data 
+                            using advanced time series algorithms for future predictions.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Python</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Machine Learning</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">CNN</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">FB Prophet</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Streamlit</span>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors">
+                                <span class="material-icons align-middle mr-1 text-sm">launch</span>
+                                View Live
+                            </button>
+                            <button class="flex-1 border border-blue-600 text-blue-600 py-2 px-4 rounded-md hover:bg-blue-50 transition-colors">
+                                <span class="material-icons align-middle mr-1 text-sm">code</span>
+                                Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Online Bakery -->
+                <div class="project-card bg-white rounded-lg mat-elevation-2 overflow-hidden">
+                    <!-- Modern e-commerce bakery interface -->
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Beautiful bakery storefront with fresh pastries and cakes" 
+                         class="w-full h-48 object-cover" />
+                    
+                    <div class="p-6">
+                        <h4 class="text-xl font-medium mb-3">Online Bakery Management System</h4>
+                        <p style="color: var(--muted-foreground);" class="mb-4 line-clamp-3">
+                            Built a real-time online bakery store with seamless order placement and payment processing 
+                            using Firebase for backend infrastructure.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">ReactJS</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Firebase</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">JavaScript</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">HTML/CSS</span>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors">
+                                <span class="material-icons align-middle mr-1 text-sm">launch</span>
+                                View Live
+                            </button>
+                            <button class="flex-1 border border-blue-600 text-blue-600 py-2 px-4 rounded-md hover:bg-blue-50 transition-colors">
+                                <span class="material-icons align-middle mr-1 text-sm">code</span>
+                                Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Bank Management -->
+                <div class="project-card bg-white rounded-lg mat-elevation-2 overflow-hidden">
+                    <!-- Modern banking application interface -->
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Modern banking application dashboard with financial charts" 
+                         class="w-full h-48 object-cover" />
+                    
+                    <div class="p-6">
+                        <h4 class="text-xl font-medium mb-3">Bank Management System</h4>
+                        <p style="color: var(--muted-foreground);" class="mb-4 line-clamp-3">
+                            Comprehensive banking system with account management, transactions, and JWT-based authentication 
+                            deployed on AWS with optimized database performance.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Java</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">MySQL</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">JWT</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">AWS</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Tomcat</span>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors">
+                                <span class="material-icons align-middle mr-1 text-sm">launch</span>
+                                View Live
+                            </button>
+                            <button class="flex-1 border border-blue-600 text-blue-600 py-2 px-4 rounded-md hover:bg-blue-50 transition-colors">
+                                <span class="material-icons align-middle mr-1 text-sm">code</span>
+                                Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ProjectsSection -->
+
+    <!-- @COMPONENT: AchievementsSection [positions and achievements] -->
+    <section class="py-20" style="background-color: var(--surface);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-4" style="color: var(--primary);">Achievements & Leadership</h2>
+                <div class="w-24 h-1 mx-auto" style="background-color: var(--primary);"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Achievements -->
+                <div>
+                    <h3 class="text-2xl font-medium mb-8 flex items-center">
+                        <span class="material-icons text-yellow-600 mr-3">emoji_events</span>
+                        Achievements
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-lg mat-elevation-1">
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <span class="material-icons text-yellow-600">star</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium mb-2">3rd Rank in Academic Year (2023-2024)</h4>
+                                <p style="color: var(--muted-foreground);">
+                                    Achieved outstanding academic performance ranking 3rd in the academic year with consistent excellence.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-lg mat-elevation-1">
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <span class="material-icons text-green-600">workspace_premium</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium mb-2">Project Competition Winner at Reflex Event</h4>
+                                <p style="color: var(--muted-foreground);">
+                                    Won the project competition demonstrating technical innovation and problem-solving skills.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Positions -->
+                <div>
+                    <h3 class="text-2xl font-medium mb-8 flex items-center">
+                        <span class="material-icons text-blue-600 mr-3">groups</span>
+                        Leadership Positions
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-lg mat-elevation-1">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <span class="material-icons text-blue-600">engineering</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium mb-2">Team Leader of Capstone Project</h4>
+                                <p style="color: var(--muted-foreground);">
+                                    Led a multidisciplinary team through the capstone project, demonstrating project management and technical leadership skills.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-lg mat-elevation-1">
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <span class="material-icons text-purple-600">celebration</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium mb-2">Cultural Event Co-Ordinator</h4>
+                                <p style="color: var(--muted-foreground);">
+                                    Coordinated cultural events at FUSION 2K23 & 2K24, managing logistics and team coordination.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4 bg-white p-6 rounded-lg mat-elevation-1">
+                            <div class="bg-red-100 p-3 rounded-full">
+                                <span class="material-icons text-red-600">psychology</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-medium mb-2">Competitive Programming Event Co-Ordinator</h4>
+                                <p style="color: var(--muted-foreground);">
+                                    Organized and managed competitive programming events, fostering technical skills development.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AchievementsSection -->
+
+    <!-- @COMPONENT: ContactSection [professional links and contact information] -->
+    <section id="contact" class="py-20" style="background-color: var(--background);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-normal mb-4" style="color: var(--primary);">Get In Touch</h2>
+                <div class="w-24 h-1 mx-auto" style="background-color: var(--primary);"></div>
+                <p class="text-lg mt-6 max-w-2xl mx-auto" style="color: var(--muted-foreground);">
+                    I'm always interested in new opportunities and collaborations. Feel free to reach out!
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-blue-100 p-4 rounded-full">
+                            <span class="material-icons text-blue-600 text-2xl">email</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium">Email</h4>
+                            <p style="color: var(--muted-foreground);" data-bind="user.email">snehalmagdum88048@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-green-100 p-4 rounded-full">
+                            <span class="material-icons text-green-600 text-2xl">phone</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-medium">Phone</h4>
+                            <p style="color: var(--muted-foreground);" data-bind="user.phone">(+91) 8805887043</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex space-x-4 pt-6">
+                        <button class="bg-gray-900 text-white p-3 rounded-lg hover:bg-gray-800 transition-colors">
+                            <span class="material-icons">code</span>
+                        </button>
+                        <button class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            <span class="material-icons">business</span>
+                        </button>
+                        <button class="bg-purple-600 text-white p-3 rounded-lg hover:bg-purple-700 transition-colors">
+                            <span class="material-icons">person</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-lg mat-elevation-2">
+                    <h3 class="text-2xl font-medium mb-6">Send a Message</h3>
+                    <form class="space-y-6" data-implementation="Connect to email service">
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--foreground);">Name</label>
+                            <input type="text" 
+                                   class="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors" 
+                                   style="border-color: var(--border);"
+                                   placeholder="Your Name" />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--foreground);">Email</label>
+                            <input type="email" 
+                                   class="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors" 
+                                   style="border-color: var(--border);"
+                                   placeholder="your.email@example.com" />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--foreground);">Message</label>
+                            <textarea rows="4" 
+                                      class="w-full p-3 border rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors resize-none" 
+                                      style="border-color: var(--border);"
+                                      placeholder="Your message..."></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 transition-colors font-medium">
+                            <span class="material-icons align-middle mr-2">send</span>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- @COMPONENT: Footer [simple footer with copyright] -->
+    <footer class="py-8" style="background-color: var(--primary); color: var(--primary-foreground);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="mb-4">&copy; 2024 Snehal Magdum. All rights reserved.</p>
+                <p class="text-sm opacity-80">Built with React.js and Material-UI</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement React component logic, state management, and API integrations
+        
+        (function() {
+            // Mobile menu functionality
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+            function openMobileMenu() {
+                mobileMenu.classList.add('open');
+                mobileMenuOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('open');
+                mobileMenuOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            mobileMenuButton?.addEventListener('click', openMobileMenu);
+            mobileMenuClose?.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay?.addEventListener('click', closeMobileMenu);
+
+            // Close mobile menu when clicking on links
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for scroll animations
+            const animatedElements = document.querySelectorAll('.fade-in-up, .fade-in-up-delay-1, .fade-in-up-delay-2, .fade-in-up-delay-3');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Form submission handler
+            const contactForm = document.querySelector('form');
+            contactForm?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // TODO: Implement form submission logic
+                alert('Thank you for your message! This would normally be sent via email service.');
+            });
+
+            // Project card click handlers
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // TODO: Implement project detail modal or navigation
+                    console.log('Project card clicked');
+                });
+            });
+
+            // Skill chip hover effects (handled by CSS)
+            
+            // Header background change on scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.backgroundColor = 'var(--primary)';
+                } else {
+                    header.style.backgroundColor = 'var(--primary)';
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
